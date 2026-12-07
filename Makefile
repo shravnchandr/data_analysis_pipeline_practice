@@ -32,8 +32,6 @@ results/figure/sierra.png : results/sierra.dat scripts/plotcount.py
 report/count_report.html : report/count_report.qmd results/figure/abyss.png results/figure/isles.png results/figure/last.png results/figure/sierra.png
 	quarto render report/count_report.qmd
 
-
-
 clean :
 	rm -f results/abyss.dat results/figure/abyss.png
 	rm -f results/isles.dat results/figure/isles.png
