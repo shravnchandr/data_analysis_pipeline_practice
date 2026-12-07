@@ -3,7 +3,6 @@
 
 .PHONY : all clean
 
-all : report/count_report.html
 
 results/abyss.dat : data/abyss.txt scripts/wordcount.py
 	python scripts/wordcount.py --input_file=data/abyss.txt --output_file=results/abyss.dat
@@ -31,6 +30,9 @@ results/figure/sierra.png : results/sierra.dat scripts/plotcount.py
 
 report/count_report.html : report/count_report.qmd results/figure/abyss.png results/figure/isles.png results/figure/last.png results/figure/sierra.png
 	quarto render report/count_report.qmd
+
+
+all : report/count_report.html
 
 clean :
 	rm -f results/abyss.dat results/figure/abyss.png
